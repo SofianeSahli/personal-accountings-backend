@@ -228,6 +228,7 @@ Request
 
 - `interval` defaults to `1`. `other_name` and `comment` follow the entry rules.
 - A `starts_on` today or in the past creates, at once, one entry per due date up to today (at most one year back, so at most 53 weekly entries).
+- It also adds the rule to the budget plans, in the same transaction (spec 009: [specs/009-recurring-rule-budget/contract.md](../009-recurring-rule-budget/contract.md)).
 
 Response `201`: `{"data": Recurring rule}`
 

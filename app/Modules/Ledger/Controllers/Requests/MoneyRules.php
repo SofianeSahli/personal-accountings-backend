@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Ledger\Controllers\Requests;
 
 use App\Modules\Ledger\Models\Frequency;
+use App\Modules\Ledger\Support\Amounts;
 use App\Modules\Ledger\Support\BookDay;
 use App\Modules\Ledger\Support\CurrentBook;
 use Illuminate\Validation\Rule;
@@ -12,8 +13,6 @@ use Illuminate\Validation\Rules\In;
 
 final class MoneyRules
 {
-    public const MAX_AMOUNT = 999_999_999_999;
-
     public const OTHER_NAME_MAX_LENGTH = 60;
 
     public const COMMENT_MAX_LENGTH = 200;
@@ -33,7 +32,7 @@ final class MoneyRules
      */
     public static function amount(): array
     {
-        return ['integer:strict', 'min:1', 'max:'.self::MAX_AMOUNT];
+        return ['integer:strict', 'min:1', 'max:'.Amounts::MAX];
     }
 
     /**

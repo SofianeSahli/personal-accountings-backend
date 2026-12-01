@@ -18,9 +18,12 @@ final class CreateRecurringRule
 {
     public const RULES_PER_BOOK = 100;
 
+    private const ATTEMPTS = 3;
+
     public function __construct(
         private readonly ChooseCategory $chooseCategory,
         private readonly CatchUpRecurringRule $catchUp,
+        private readonly AddRuleToBudget $addToBudget,
         private readonly NameAccounts $nameAccounts,
     ) {}
 
@@ -49,11 +52,13 @@ final class CreateRecurringRule
                 'created_by' => $user->id,
                 'updated_by' => $user->id,
             ]);
+            $rule->setRelation('category', $chosen->category);
 
             $this->catchUp->handle($rule);
+            $this->addToBudget->handle($book, $user, $rule);
 
             return $rule;
-        });
+        }, self::ATTEMPTS);
 
         $rule->setRelation('category', $chosen->category);
 

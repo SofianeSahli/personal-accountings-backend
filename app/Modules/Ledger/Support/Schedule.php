@@ -50,6 +50,26 @@ final readonly class Schedule
         return $this->firstOnOrAfter(BookDay::addDays($date, 1));
     }
 
+    /**
+     * @return list<string>
+     */
+    public function datesIn(BudgetMonth $month): array
+    {
+        $dates = [];
+
+        for ($index = $this->indexBefore($month->first); ; $index++) {
+            $due = $this->dueDate($index);
+
+            if ($due === null || $due > $month->last) {
+                return $dates;
+            }
+
+            if ($due >= $month->first) {
+                $dates[] = $due;
+            }
+        }
+    }
+
     private function indexBefore(string $date): int
     {
         if ($date <= $this->startsOn) {
