@@ -163,6 +163,7 @@ Every money route is nested under a book: `/api/v1/books/{book}/…`. The book's
 - An amount is a positive integer in the book currency's minor unit; whether it is an expense, an income or a saving comes from its leaf category.
 - A client may send its own `id` (a UUID) when recording an entry, so a retried request never creates a duplicate.
 - A recurring rule records its entry on each due date, in the book's timezone, through the scheduler. A start date in the past creates the entries due so far at once. Editing a rule changes only the entries still to come.
+- Creating a rule also adds it to the budget plans, in the same transaction: its due dates of each month of the budget window (the current month and the 12 after it) are added to the plan of that month, and the current month gets a plan if it has none (see [specs/009-recurring-rule-budget/contract.md](specs/009-recurring-rule-budget/contract.md)). Editing or stopping a rule does not change the budget.
 - Writes are limited to 60 a minute per account.
 
 ## Summary
@@ -195,6 +196,7 @@ A book can plan each calendar month: an amount per expense category, the income 
 - `expenses.remaining` ("Reste à dépenser") adds what is left of each line (an overspent line never offsets another), takes off the spending in categories with no line (`off_plan`) and never goes below 0. `days_left` is sent for the current month only.
 - Months run from 2000-01 to 12 months ahead, in the book's timezone; past months can be edited. Actuals are computed on each request, as the summary does. The last save wins.
 - Any member of the book may read and edit it. Saves and copies count in the 60 writes a minute.
+- Creating a recurring rule adds its amounts to these plans (spec 009): an expense goes to the line that covers its category (a new line on its group if none does), an income to the expected income, a saving to the planned saving.
 
 ## Deploying
 

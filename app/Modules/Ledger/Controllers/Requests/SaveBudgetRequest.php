@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Ledger\Controllers\Requests;
 
+use App\Modules\Ledger\Support\Amounts;
 use App\Modules\Ledger\Support\NewBudgetPlan;
 use App\Modules\Ledger\Support\PlanLineInput;
 use Illuminate\Foundation\Http\FormRequest;
@@ -50,7 +51,7 @@ final class SaveBudgetRequest extends FormRequest
      */
     private function planAmount(): array
     {
-        return ['integer:strict', 'min:0', 'max:'.MoneyRules::MAX_AMOUNT];
+        return ['integer:strict', 'min:0', 'max:'.Amounts::MAX];
     }
 
     private function optionalAmount(string $field): ?int
